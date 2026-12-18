@@ -78,3 +78,17 @@ void zadatak3(void *argument)
 		}
 	}
 }
+
+void zadatak4(void *argument)
+{
+	for(;;)
+	{
+		xSemaphoreGive(sem1);
+		if(xSemaphoreTake(semKraj, portMAX_DELAY) == pdTRUE)
+		{
+			xSemaphoreGive(sem2);
+		}
+		if(xSemaphoreTake(semKraj, portMAX_DELAY) == pdTRUE)
+		{
+			xSemaphoreGive(sem1);
+		}
