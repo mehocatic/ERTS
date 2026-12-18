@@ -14,3 +14,12 @@ TaskHandle_t zadatak2handle;
 void zadatak1(void *argument);
 void zadatak2(void *argument);
 /* USER CODE END PFP */
+
+/* USER CODE BEGIN RTOS_MUTEX */
+mutexHandler = xSemaphoreCreateMutex();
+/* USER CODE END RTOS_MUTEX */
+
+/* USER CODE BEGIN RTOS_THREADS */
+xTaskCreate(zadatak1, "Z1", 256, NULL, 1, &zadatak1handle);
+xTaskCreate(zadatak2, "Z2", 256, NULL, 1, &zadatak2handle);
+/* USER CODE END RTOS_THREADS */
