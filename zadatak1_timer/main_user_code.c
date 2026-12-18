@@ -13,3 +13,8 @@ SemaphoreHandle_t sem3;
 TaskHandle_t zadatak1handle;
 TaskHandle_t zadatak2handle;
 /* USER CODE END PV */
+
+/* USER CODE BEGIN PFP */
+void zadatak1(void *argument);
+void zadatak2(void *argument);
+/* USER CODE END PFP */
