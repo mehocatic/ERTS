@@ -50,3 +50,17 @@ void zadatak1(void *argument)
 		}
 	}
 }
+
+void zadatak2(void *argument)
+{
+	for(;;)
+	{
+		if(xSemaphoreTake(sem2, portMAX_DELAY) == pdTRUE)
+		{
+			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3, GPIO_PIN_SET);
+			vTaskDelay(300);
+			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3, GPIO_PIN_RESET);
+			xSemaphoreGive(semKraj);
+		}
+	}
+}
