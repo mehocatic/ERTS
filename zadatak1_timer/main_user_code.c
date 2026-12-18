@@ -33,3 +33,25 @@ xTaskCreate(zadatak2, "Z2", 256, NULL, 1, &zadatak2handle);
 /* USER CODE BEGIN RTOS_TIMERS */
 osTimerStart(myTimer01Handle, 3000);
 /* USER CODE END RTOS_TIMERS */
+
+/* USER CODE BEGIN 4 */
+void zadatak1(void *argument)
+{
+	if(xSemaphoreTake(sem1, portMAX_DELAY) == pdTRUE)
+	{
+		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_SET);
+	}
+	for(;;)
+	{
+		if(xSemaphoreTake(sem1, portMAX_DELAY) == pdTRUE)
+		{
+			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_RESET);
+			xSemaphoreGive(sem2);
+			vTaskDelay(10);
+		}
+		if(xSemaphoreTake(sem3, portMAX_DELAY) == pdTRUE)
+		{
+			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_SET);
+		}
+	}
+}
