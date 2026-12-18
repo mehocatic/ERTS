@@ -14,3 +14,5 @@ FREERTOS -> Timers and Semaphores -> Timers -> Add:
 - Callback: `Callback01`
 - Type: `osTimerPeriodic`
 - Code Generation Strategy: Default
+
+Poslije podešavanja: Project -> Generate Code. Bez ovoga nema `Core/` foldera.
