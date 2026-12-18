@@ -73,3 +73,12 @@ void zadatak2(void *argument)
 	}
 }
 /* USER CODE END 4 */
+
+/* USER CODE BEGIN Callback01 */
+void Callback01(void *argument)
+{
+	xSemaphoreGive(sem1);
+}
+/* USER CODE END Callback01 */
+
+/* Tok: tik1 PA1 on | tik2 PA1 off, PA3 on | tik3 PA3 off, PA1 on | ... */
