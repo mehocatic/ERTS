@@ -82,3 +82,8 @@ void Callback01(void *argument)
 /* USER CODE END Callback01 */
 
 /* Tok: tik1 PA1 on | tik2 PA1 off, PA3 on | tik3 PA3 off, PA1 on | ... */
+
+
+/* ===== Varijanta b: suspend / resume ===== */
+/* Isti includes, prototipi i RTOS_TIMERS. Callback01 samo daje sem1.
+   sem1 se kreira u RTOS_SEMAPHORES, sem2 i sem3 nisu potrebni. */
