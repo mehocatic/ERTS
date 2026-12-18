@@ -87,3 +87,17 @@ void Callback01(void *argument)
 /* ===== Varijanta b: suspend / resume ===== */
 /* Isti includes, prototipi i RTOS_TIMERS. Callback01 samo daje sem1.
    sem1 se kreira u RTOS_SEMAPHORES, sem2 i sem3 nisu potrebni. */
+
+void zadatak1(void *argument)
+{
+	for(;;)
+	{
+		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_SET);
+		if(xSemaphoreTake(sem1, portMAX_DELAY) == pdTRUE)
+		{
+			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_RESET);
+			vTaskResume(zadatak2handle);
+			vTaskSuspend(NULL);
+		}
+	}
+}
