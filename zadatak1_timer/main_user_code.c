@@ -29,3 +29,7 @@ sem3 = xSemaphoreCreateBinary();
 xTaskCreate(zadatak1, "Z1", 256, NULL, 1, &zadatak1handle);
 xTaskCreate(zadatak2, "Z2", 256, NULL, 1, &zadatak2handle);
 /* USER CODE END RTOS_THREADS */
+
+/* USER CODE BEGIN RTOS_TIMERS */
+osTimerStart(myTimer01Handle, 3000);
+/* USER CODE END RTOS_TIMERS */
