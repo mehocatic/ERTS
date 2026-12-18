@@ -92,3 +92,22 @@ void zadatak4(void *argument)
 		{
 			xSemaphoreGive(sem1);
 		}
+		if(xSemaphoreTake(semKraj, portMAX_DELAY) == pdTRUE)
+		{
+			xSemaphoreGive(sem2);
+		}
+		if(xSemaphoreTake(semKraj, portMAX_DELAY) == pdTRUE)
+		{
+			xSemaphoreGive(sem3);
+		}
+		if(xSemaphoreTake(semKraj, portMAX_DELAY) == pdTRUE)
+		{
+			xSemaphoreGive(sem3);
+		}
+		if(xSemaphoreTake(semKraj, portMAX_DELAY) == pdTRUE)
+		{
+			vTaskDelay(1000);
+		}
+	}
+}
+/* USER CODE END 4 */
