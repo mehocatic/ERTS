@@ -21,3 +21,17 @@ void zadatak2(void *argument);
 void zadatak3(void *argument);
 void zadatak4(void *argument);
 /* USER CODE END PFP */
+
+/* USER CODE BEGIN RTOS_SEMAPHORES */
+sem1 = xSemaphoreCreateBinary();
+sem2 = xSemaphoreCreateBinary();
+sem3 = xSemaphoreCreateBinary();
+semKraj = xSemaphoreCreateBinary();
+/* USER CODE END RTOS_SEMAPHORES */
+
+/* USER CODE BEGIN RTOS_THREADS */
+xTaskCreate(zadatak1, "Z1", 256, NULL, 3, &zadatak1handle);
+xTaskCreate(zadatak2, "Z2", 256, NULL, 1, &zadatak2handle);
+xTaskCreate(zadatak3, "Z3", 256, NULL, 2, &zadatak3handle);
+xTaskCreate(zadatak4, "Z4", 256, NULL, 4, &zadatak4handle);
+/* USER CODE END RTOS_THREADS */
