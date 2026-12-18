@@ -101,3 +101,18 @@ void zadatak1(void *argument)
 		}
 	}
 }
+
+void zadatak2(void *argument)
+{
+	vTaskSuspend(NULL);	// na pocetku cekaj da ga task1 probudi
+	for(;;)
+	{
+		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3, GPIO_PIN_SET);
+		if(xSemaphoreTake(sem1, portMAX_DELAY) == pdTRUE)
+		{
+			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3, GPIO_PIN_RESET);
+			vTaskResume(zadatak1handle);
+			vTaskSuspend(NULL);
+		}
+	}
+}
