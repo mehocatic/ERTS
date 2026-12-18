@@ -18,3 +18,9 @@ U svakom folderu: `postavka.md` (tekst zadatka) i `main_user_code.c` (samo dijel
 ## Napomena
 
 Kod nije testiran na pločici ni u simulatoru. Za zadatak 4 (a i b) tekst zadatka nije poznat, pa su postavke pretpostavljene i označene u `postavka.md`.
+
+## Kako koristiti
+
+1. U CubeMX-u podesiti projekat prema `postavke/cubemx.md`.
+2. Generisati kod.
+3. Umetnuti sadržaj `main_user_code.c` u odgovarajuće `USER CODE` sekcije u `main.c`.
