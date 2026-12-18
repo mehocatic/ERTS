@@ -18,3 +18,21 @@ mutexHandler = xSemaphoreCreateMutex();
 xTaskCreate(zadatak1, "Z1", 256, NULL, 2, &zadatak1handle);
 xTaskCreate(zadatak2, "Z2", 256, NULL, 1, &zadatak2handle);
 /* USER CODE END RTOS_THREADS */
+
+/* USER CODE BEGIN 4 */
+void zadatak1(void *argument)
+{
+	for(;;)
+	{
+		if(xSemaphoreTake(mutexHandler, portMAX_DELAY) == pdTRUE)
+		{
+			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_SET);
+			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2, GPIO_PIN_SET);
+			vTaskDelay(1000);
+			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_RESET);
+			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2, GPIO_PIN_RESET);
+			xSemaphoreGive(mutexHandler);
+			vTaskDelay(1000);
+		}
+	}
+}
