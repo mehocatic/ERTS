@@ -34,3 +34,12 @@ if(xSemaphoreTake(mutexHandler, portMAX_DELAY) == pdTRUE)
 	vTaskDelay(100);
 }
 ```
+
+## Suspend / resume
+
+```c
+vTaskSuspend(NULL);              // sam sebe
+vTaskSuspend(zadatak1handle);
+vTaskResume(zadatak1handle);
+vTaskDelay(500);                 // 500 ms (tick = 1 ms)
+```
