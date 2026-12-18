@@ -39,3 +39,19 @@ void zadatak1(void *argument)
 		}
 	}
 }
+
+void zadatak2(void *argument)
+{
+	for(;;)
+	{
+		if(xSemaphoreTake(mutexHandler, portMAX_DELAY) == pdTRUE)
+		{
+			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_SET);
+			vTaskDelay(200);
+			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_RESET);
+			xSemaphoreGive(mutexHandler);
+			vTaskDelay(50);
+		}
+	}
+}
+/* USER CODE END 4 */
