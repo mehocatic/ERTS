@@ -14,3 +14,10 @@ TaskHandle_t zadatak2handle;
 TaskHandle_t zadatak3handle;
 TaskHandle_t zadatak4handle;
 /* USER CODE END PV */
+
+/* USER CODE BEGIN PFP */
+void zadatak1(void *argument);
+void zadatak2(void *argument);
+void zadatak3(void *argument);
+void zadatak4(void *argument);
+/* USER CODE END PFP */
