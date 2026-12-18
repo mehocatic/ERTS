@@ -14,3 +14,7 @@ Zadaci za pripremu ispita sa postavkama i rješenjima (FreeRTOS na STM32F401CCUx
 | `zadatak4b_mutex/` | Zadatak 2.b (mutex) |
 
 U svakom folderu: `postavka.md` (tekst zadatka) i `main_user_code.c` (samo dijelovi koje se piše između `USER CODE BEGIN/END`).
+
+## Napomena
+
+Kod nije testiran na pločici ni u simulatoru. Za zadatak 4 (a i b) tekst zadatka nije poznat, pa su postavke pretpostavljene i označene u `postavka.md`.
